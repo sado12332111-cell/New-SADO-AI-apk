@@ -31,8 +31,11 @@ jobs:
 
       - name: Create wrapper & build APK
         run: |
-          gradle wrapper --gradle-version 8.7 --no-daemon
-          ./gradlew :app:assembleDebug --no-daemon
+          if [ ! -f ./gradlew ]; then
+            gradle wrapper --gradle-version 8.7 --no-daemon
+          fi
+          chmod +x ./gradlew
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
